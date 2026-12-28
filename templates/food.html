@@ -36,7 +36,7 @@
 <tbody>{{ nutrient_rows(f.tables[key], ['macros', 'fats', 'vitamins', 'minerals', 'carotenoids', 'other', 'amino']) }}</tbody></table></div>
 </div>
 {% endfor %}
-<p class="small muted">Missing nutrients were not analysed by USDA for this food; they are not zero. <span class="src-f">F</span> marks a value updated from Foundation Foods (April 2026 analytical data). Source: <a href="https://fdc.nal.usda.gov/food-details/{{ f.fdc_id }}/nutrients" rel="noopener">USDA FoodData Central #{{ f.fdc_id }}</a> ("{{ f.desc }}"){% if f.fnd_id %}, Foundation Foods #{{ f.fnd_id }}{% endif %}.</p>
+<p class="small muted">Missing nutrients were not analysed by USDA for this food; they are not zero. <span class="src-f">F</span> marks a value updated from Foundation Foods (April 2026 analytical data). Source: <a href="https://fdc.nal.usda.gov/" data-fdc="{{ f.fdc_id }}" rel="noopener">USDA FoodData Central #{{ f.fdc_id }}</a> ("{{ f.desc }}"){% if f.fnd_id %}, Foundation Foods #{{ f.fnd_id }}{% endif %}.</p>
 {{ ad() }}
 {% if f.variants %}
 <h2>{{ f.name|short }} variants compared</h2>

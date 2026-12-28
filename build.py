@@ -491,7 +491,8 @@ class Site:
             faq = self.food_faq(f)
             serv = f["serving"]["short"] if not f["serving"].get("fallback") else "100 g"
             g = f["serving"]["g"]
-            nutri = {"@type": "NutritionInformation", "servingSize": f"{serv} ({g:g} g)"}
+            # "nutrition" is only valid on Recipe and MenuItem, so the facts are the page's mainEntity
+            nutri = {"@type": "NutritionInformation", "name": f"{f['name']} nutrition facts", "servingSize": f"{serv} ({g:g} g)"}
             for k, prop, unit in (("energy", "calories", "calories"), ("protein", "proteinContent", "g"), ("fat", "fatContent", "g"),
                                   ("sat_fat", "saturatedFatContent", "g"), ("carbs", "carbohydrateContent", "g"), ("fiber", "fiberContent", "g"),
                                   ("sugars", "sugarContent", "g"), ("sodium", "sodiumContent", "mg"), ("cholesterol", "cholesterolContent", "mg")):
@@ -501,8 +502,8 @@ class Site:
             ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": f["answer"], "url": SITE_URL + f["url"],
                    "datePublished": PUBLISHED, "dateModified": DATA_UPDATED, "isAccessibleForFree": True,
                    "publisher": {"@type": "Organization", "name": SITE_NAME, "logo": SITE_URL + "/favicon-512.png"},
-                   "mainEntity": {"@type": "Thing", "name": f["name"], "description": f["desc"], "nutrition": nutri,
-                                  "sameAs": f"https://fdc.nal.usda.gov/food-details/{f['fdc_id']}/nutrients"}},
+                   "about": {"@type": "Thing", "name": f["name"], "description": f["desc"], "identifier": f"FDC ID {f['fdc_id']}"},
+                   "mainEntity": nutri},
                   faq_ld(faq)]
             self.render("food.html", f["url"], title, f["answer"] + " Full USDA nutrition facts per serving and per 100 g.",
                         crumbs=[("/", "Home"), ("/food/", "Foods")] + ([(f"/category/{f['group']}/", GROUP_SLUG_NAMES[f["group"]])] if f["group"] in self.meta["rank_groups"] else []) + [(f["url"], name)],
