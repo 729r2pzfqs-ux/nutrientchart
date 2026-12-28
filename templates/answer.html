@@ -19,5 +19,5 @@
 <p><a href="/foods-high-in/{{ nd.slug }}/">All foods high in {{ nlow }}</a> · <a href="{{ f.url }}">Full {{ f.name|short|lower_name }} nutrition facts</a></p>
 {% endif %}
 {{ faq_block(faq) }}
-<p class="small muted">Source: <a href="https://fdc.nal.usda.gov/food-details/{{ f.fdc_id }}/nutrients" rel="noopener">USDA FoodData Central #{{ f.fdc_id }}</a>.</p>
+<p class="small muted">Source: <a href="https://fdc.nal.usda.gov/" data-fdc="{{ f.fdc_id }}" rel="noopener">USDA FoodData Central #{{ f.fdc_id }}</a>.</p>
 {% endblock %}

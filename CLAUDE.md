@@ -53,6 +53,10 @@ python3 -m http.server 8767 -d docs    # local preview
 - Titles must be <= 60 chars (render() asserts). Descriptions are trimmed to 158 chars.
 - Comparison URLs are alphabetical by slug; the reverse URL is a noindex meta-refresh stub with a canonical.
 
+- USDA record pages (fdc.nal.usda.gov/food-details/<id>/nutrients) load in a browser but return HTTP 404, which
+  crawlers count as broken links. Link to the site root with `data-fdc="<id>"`; site.js sets the record URL on
+  hover or focus.
+
 ## Site settings (top of build.py)
 
 - `ADSENSE_PUB` is set; `GA_ID` is empty (GA tags omitted) until the GA4 property exists; `AD_SLOTS` empty = auto ads.

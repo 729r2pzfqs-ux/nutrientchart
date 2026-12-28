@@ -43,4 +43,8 @@ document.querySelectorAll('.table-filter,.table-cat').forEach(function(el){el.ad
 document.querySelectorAll('.tabs').forEach(function(tabs){var btns=tabs.querySelectorAll('button');btns.forEach(function(b){b.addEventListener('click',function(){
  btns.forEach(function(o){o.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');
  var grp=tabs.dataset.group;document.querySelectorAll('[data-tabpanel="'+grp+'"]').forEach(function(p){p.hidden=p.dataset.tab!==b.dataset.tab;});});});});
+// USDA record links: fdc.nal.usda.gov answers record URLs with a 404 status although the page then loads in a
+// browser, so the HTML links to the site root and the record URL is set when a reader points at or focuses the link
+function fdcLink(e){var a=e.target.closest&&e.target.closest('a[data-fdc]');if(a)a.href='https://fdc.nal.usda.gov/food-details/'+a.dataset.fdc+'/nutrients';}
+['pointerover','pointerdown','focusin'].forEach(function(t){document.addEventListener(t,fdcLink);});
 })();
